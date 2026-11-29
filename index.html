@@ -425,7 +425,7 @@
       </div>
       <div>
         <h3 class="text-base font-black text-slate-900">還原收集進度</h3>
-        <p class="text-xs text-slate-500 mt-1">請貼上先前複製的「進度備份碼」（例如 <code class="bg-slate-100 px-1 rounded">BF:fllo,chem</code>）：</p>
+        <p class="text-xs text-slate-500 mt-1">請貼上先前複製的「進度備份碼」（例如 <code class="bg-slate-100 px-1 rounded">BF:fllo,chem.a1b2c3d4</code>）：</p>
       </div>
       <input type="text" id="restoreCodeInput" placeholder="貼上 BF:... 備份碼" class="w-full text-center font-mono text-xs font-bold bg-slate-50 border-2 border-slate-200 focus:border-sky-500 rounded-xl py-2.5 px-3 focus:outline-none">
       <div class="flex gap-2">
@@ -805,7 +805,7 @@
         const uniqueDeptIds = Array.from(new Set(state.backpack.map(i => i.deptId)));
         const params = new URLSearchParams();
         if (uniqueDeptIds.length > 0) {
-          params.set("bf", uniqueDeptIds.join(","));
+          params.set("bf", uniqueDeptIds.join(",") + "." + makeBackupChecksum(uniqueDeptIds));
         }
         if (state.redeemInfo && state.redeemInfo.redeemed) {
           params.set("rd", state.redeemInfo.code || "1");
@@ -865,12 +865,12 @@
       try {
         const searchParams = new URLSearchParams(window.location.search);
         const qBf = searchParams.get("bf");
-        if (qBf) qBf.split(",").filter(Boolean).forEach(id => mergedDeptIds.add(id.toLowerCase()));
+        if (qBf) parseSignedIdList(qBf).forEach(id => mergedDeptIds.add(id.toLowerCase()));
 
         if (window.location.hash && window.location.hash.length > 1) {
           const hashParams = new URLSearchParams(window.location.hash.slice(1));
           const hBf = hashParams.get("bf");
-          if (hBf) hBf.split(",").filter(Boolean).forEach(id => mergedDeptIds.add(id.toLowerCase()));
+          if (hBf) parseSignedIdList(hBf).forEach(id => mergedDeptIds.add(id.toLowerCase()));
         }
       } catch (e) {}
 
@@ -968,13 +968,46 @@
       header.insertAdjacentElement("afterend", bar);
     }
 
+    // 備份碼防偽：把「科系清單 + 專屬暗號」算成檢查碼，亂改科系代碼就會驗證失敗
+    // ⚠️ 上線前請把下面這串文字改成你自己的（隨便打一串，不要告訴玩家）
+    const BACKUP_SALT = "bf-2026-change-this-secret";
+
+    function makeBackupChecksum(ids) {
+      const str = BACKUP_SALT + "|" + ids.map(x => String(x).toLowerCase()).sort().join(",");
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+    }
+
+    // QR 專屬驗證碼：沒有帶正確驗證碼的網址 / QR 不會被收集
+    function isValidDeptToken(deptId, token) {
+      if (!deptId || !token) return false;
+      return String(token).trim().toLowerCase() === makeBackupChecksum(["#qr#" + deptId]);
+    }
+
+    // 驗證「科系清單.檢查碼」格式（用於網址 #bf=），驗證失敗就當作空清單
+    function parseSignedIdList(str) {
+      if (!str) return [];
+      const dot = str.lastIndexOf(".");
+      if (dot < 0) return [];
+      const ids = str.slice(0, dot).split(",").map(x => x.trim()).filter(Boolean);
+      const chk = str.slice(dot + 1).trim().toLowerCase();
+      return chk === makeBackupChecksum(ids) ? ids : [];
+    }
+
     function copyProgressBackupCode() {
       const uniqueDeptIds = Array.from(new Set(state.backpack.map(i => i.deptId)));
       if (uniqueDeptIds.length === 0) {
         showToast("背包目前還是空的，先收集幾個科系再複製吧！");
         return;
       }
-      const code = "BF:" + uniqueDeptIds.join(",");
+      const code = "BF:" + uniqueDeptIds.join(",") + "." + makeBackupChecksum(uniqueDeptIds);
       const tempInput = document.createElement("textarea");
       tempInput.value = code;
       document.body.appendChild(tempInput);
@@ -1001,7 +1034,14 @@
       if (!raw) return;
 
       const cleanStr = raw.replace(/^BF:/i, "");
-      const deptIds = cleanStr.split(",").map(s => s.trim()).filter(Boolean);
+      const dotIdx = cleanStr.lastIndexOf(".");
+      const idPart = dotIdx >= 0 ? cleanStr.slice(0, dotIdx) : cleanStr;
+      const checkPart = dotIdx >= 0 ? cleanStr.slice(dotIdx + 1).trim() : "";
+      const deptIds = idPart.split(",").map(s => s.trim()).filter(Boolean);
+      if (!checkPart || checkPart.toLowerCase() !== makeBackupChecksum(deptIds)) {
+        showToast("⚠️ 備份碼無效，請貼上系統產生的完整備份碼");
+        return;
+      }
       let restoredCount = 0;
 
       deptIds.forEach(dId => {
@@ -1164,10 +1204,12 @@
 
     function handleDecodedQr(decodedText) {
       let targetDeptId = null;
+      let scanToken = null;
       try {
         if (decodedText.includes("?")) {
           const urlObj = new URL(decodedText);
           targetDeptId = urlObj.searchParams.get("dept");
+          scanToken = urlObj.searchParams.get("k");
         } else {
           targetDeptId = decodedText.trim();
         }
@@ -1177,6 +1219,11 @@
 
       if (!targetDeptId) {
         showToast("❌ 無法識別此 QR Code，請確認是否為活動專屬條碼");
+        return;
+      }
+
+      if (!isValidDeptToken(targetDeptId, scanToken)) {
+        showToast("❌ 無效的 QR Code，請掃描現場攤位的活動專屬條碼");
         return;
       }
 
@@ -1218,7 +1265,11 @@
         const params = new URLSearchParams(window.location.search);
         const deptParam = params.get("dept");
         if (deptParam) {
-          collectDepartmentKeywords(deptParam);
+          if (isValidDeptToken(deptParam, params.get("k"))) {
+            collectDepartmentKeywords(deptParam);
+          } else {
+            showToast("❌ 無效的 QR Code，請掃描現場攤位的活動專屬條碼");
+          }
           const cleanUrl = window.location.origin + window.location.pathname + window.location.hash;
           window.history.replaceState({}, document.title, cleanUrl);
         }
@@ -1980,7 +2031,7 @@
       const deptId = qrSelect.value;
       const dept = DEPARTMENT_DATA.find(d => d.id === deptId) || DEPARTMENT_DATA[0];
       const baseUrl = (baseUrlInput ? baseUrlInput.value.trim() : "").replace(/\/$/, "");
-      const fullUrl = `${baseUrl}?dept=${dept.id}`;
+      const fullUrl = `${baseUrl}?dept=${dept.id}&k=${makeBackupChecksum(["#qr#" + dept.id])}`;
 
       if (titleEl) titleEl.innerText = `${dept.name}（${dept.zone} 區）`;
       if (urlTextEl) urlTextEl.innerText = fullUrl;
