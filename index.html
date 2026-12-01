@@ -6,6 +6,17 @@
   <title>🚲 關鍵字造句 - 單車節名場面生成器</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // 主色 #efe3cf（米）／輔色 #294970（深藍）：以重新定義色盤的方式換色，不改動任何 class 名稱
+    tailwind.config = {
+      theme: { extend: { colors: {
+        orange: { 50:"#f8f2e6",100:"#efe3cf",200:"#e3d2b4",300:"#cdb68c",400:"#5f82a8",500:"#345b88",600:"#294970",700:"#223d5e",800:"#1a2f4a",900:"#12223a",950:"#0b1626" },
+        amber:  { 50:"#faf6ec",100:"#f3ead8",200:"#ebdcc0",300:"#d6c19a",400:"#bda36f",500:"#a3854f",600:"#86693c",700:"#6b5230",800:"#523f26",900:"#3b2d1b",950:"#261d12" },
+        sky:    { 50:"#eff4f9",100:"#dde8f2",200:"#bed1e5",300:"#93b0cf",400:"#6489b3",500:"#3f6a98",600:"#335985",700:"#294970",800:"#203a5a",900:"#182c44",950:"#101d2e" },
+        slate:  { 50:"#f7f4ee",100:"#efe9dd",200:"#e0d8c7",300:"#c8bfaa",400:"#8793a5",500:"#5d6e85",600:"#475970",700:"#34465f",800:"#243750",900:"#162840",950:"#0d1a2c" }
+      } } }
+    };
+  </script>
   <!-- Google Fonts: Noto Sans TC -->
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <!-- Lucide Icons -->
@@ -18,14 +29,6 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
   <style>
-    :root {
-      --brand-cream: #efe3cf;
-      --brand-cream-light: #f8f3ea;
-      --brand-cream-dark: #dfd0b8;
-      --brand-primary: #294970;
-      --brand-dark: #1d3554;
-      --brand-light: #3b6394;
-    }
     body {
       font-family: 'Noto Sans TC', sans-serif;
       background-color: #efe3cf;
@@ -55,34 +58,34 @@
     }
   </style>
 </head>
-<body class="text-[#1d3554] min-h-screen flex flex-col justify-between bg-gradient-to-b from-[#efe3cf] via-[#f5ede0] to-[#e5d5bc]">
+<body class="text-slate-800 min-h-screen flex flex-col justify-between">
 
   <!-- Toast 全域浮動提示 -->
-  <div id="toastMessage" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden max-w-[90vw] bg-[#1d3554]/95 text-[#efe3cf] text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl border border-[#efe3cf]/30 text-center backdrop-blur-md transition-all">
+  <div id="toastMessage" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden max-w-[90vw] bg-slate-900/95 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl border border-slate-700 text-center backdrop-blur-md transition-all">
   </div>
 
   <!-- 頂部導覽列 -->
-  <header class="sticky top-0 z-30 bg-[#efe3cf]/95 backdrop-blur-md border-b border-[#294970]/20 px-4 py-3 shadow-sm">
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-orange-100 px-4 py-3 shadow-sm">
     <div class="max-w-md mx-auto flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#294970] to-[#3b6394] flex items-center justify-center text-[#efe3cf] text-lg shadow-md shadow-[#294970]/25">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-orange-700 flex items-center justify-center text-white text-lg shadow-md shadow-orange-500/20">
           🚲
         </div>
         <div>
-          <h1 class="text-sm font-black text-[#1d3554] tracking-tight leading-none">關鍵字造句</h1>
-          <p class="text-[10px] font-bold text-[#294970] mt-0.5">單車節名場面生成器</p>
+          <h1 class="text-sm font-black text-slate-900 tracking-tight leading-none">關鍵字造句</h1>
+          <p class="text-[10px] font-bold text-orange-600 mt-0.5">單車節名場面生成器</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5">
         <!-- 開發/測試模擬器與 QR 產生器按鈕 -->
-        <button id="devSimulatorBtn" onclick="openDevSimulatorModal()" class="hidden px-2.5 py-1.5 bg-[#294970] hover:bg-[#1d3554] text-[#efe3cf] text-[11px] font-bold rounded-xl flex items-center gap-1 shadow-sm active:scale-95 transition">
+        <button id="devSimulatorBtn" onclick="openDevSimulatorModal()" class="hidden px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 text-[11px] font-bold rounded-xl flex items-center gap-1 shadow-sm active:scale-95 transition">
           <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i>
           <span>後台 / QR產生</span>
         </button>
 
         <!-- 玩法說明按鈕 -->
-        <button onclick="openRulesModal()" class="px-2.5 py-1.5 bg-white/75 hover:bg-white text-[#294970] border border-[#294970]/20 text-[11px] font-black rounded-xl flex items-center gap-1 active:scale-95 transition">
+        <button onclick="openRulesModal()" class="px-2.5 py-1.5 bg-orange-100 hover:bg-orange-200 text-orange-700 text-[11px] font-black rounded-xl flex items-center gap-1 active:scale-95 transition">
           <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
           <span>玩法說明</span>
         </button>
@@ -95,41 +98,41 @@
 
     <!-- ==================== TAB 1: 收集掃碼 ==================== -->
     <section id="section-collect" class="space-y-4">
-      <div class="bg-[#fbf7f0] border-2 border-[#294970]/25 rounded-3xl p-5 text-[#1d3554] shadow-md shadow-[#294970]/10 relative overflow-hidden">
+      <div class="bg-gradient-to-br from-orange-500 via-orange-600 to-orange-700 rounded-3xl p-5 text-white shadow-lg shadow-orange-500/20 relative overflow-hidden">
         <div class="relative z-10 space-y-2">
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#294970] rounded-full text-[11px] font-bold text-[#efe3cf]">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white/20 backdrop-blur-sm rounded-full text-[11px] font-bold">
             <span>✨ 探索三大帳篷展區・47 個科系暗號</span>
           </div>
-          <h2 class="text-xl font-black leading-snug text-[#1d3554]">收集關鍵字，<br>拼出你的單車節名場面！</h2>
-          <p class="text-xs text-[#294970]/85 leading-relaxed font-medium">
+          <h2 class="text-xl font-black leading-snug">收集關鍵字，<br>拼出你的單車節名場面！</h2>
+          <p class="text-xs text-orange-50 leading-relaxed">
             走訪 A、B、C 三個帳篷展區，掃描各系 QR Code 解鎖關鍵字，收集滿三區即可組合專屬紀念卡！
           </p>
         </div>
-        <div class="absolute -right-4 -bottom-6 text-8xl text-[#294970] opacity-10 select-none pointer-events-none">🚲</div>
+        <div class="absolute -right-4 -bottom-6 text-8xl opacity-20 select-none pointer-events-none">🚲</div>
       </div>
 
       <!-- 掃描控制面板 -->
-      <div class="bg-[#fbf7f0] rounded-3xl p-4 shadow-sm border border-[#294970]/20 space-y-3">
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-orange-100 space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <h3 class="text-sm font-black text-[#1d3554]">STEP 01｜攤位 QR Code 掃描</h3>
-            <p class="text-[11px] text-[#294970]/75">每次掃描可一次解鎖該系 3 個關鍵字</p>
+            <h3 class="text-sm font-black text-slate-900">STEP 01｜攤位 QR Code 掃描</h3>
+            <p class="text-[11px] text-slate-500">每次掃描可一次解鎖該系 3 個關鍵字</p>
           </div>
-          <button onclick="toggleCameraScanner()" class="px-4 py-2.5 bg-[#294970] hover:bg-[#1d3554] text-[#efe3cf] font-black text-xs rounded-2xl shadow-md shadow-[#294970]/25 flex items-center gap-1.5 active:scale-95 transition">
+          <button onclick="toggleCameraScanner()" class="px-4 py-2.5 bg-orange-500 hover:bg-orange-600 text-white font-black text-xs rounded-2xl shadow-md shadow-orange-500/25 flex items-center gap-1.5 active:scale-95 transition">
             <i data-lucide="qr-code" class="w-4 h-4"></i>
             <span>開啟相機掃碼</span>
           </button>
         </div>
 
-        <div id="scannerWrapper" class="hidden overflow-hidden rounded-xl border-2 border-dashed border-[#294970]/40 bg-slate-900 text-white relative">
+        <div id="scannerWrapper" class="hidden overflow-hidden rounded-xl border-2 border-dashed border-orange-300 bg-slate-900 text-white relative">
           <div id="qr-reader" class="w-full"></div>
-          <p class="text-[11px] text-center py-2 text-[#efe3cf] bg-black/60">對準各系攤位的關鍵字 QR Code 即可自動感應</p>
+          <p class="text-[11px] text-center py-2 text-slate-300 bg-black/60">對準各系攤位的關鍵字 QR Code 即可自動感應</p>
         </div>
 
-        <div class="mt-3 pt-3 border-t border-[#294970]/15 flex items-center justify-between gap-2">
-          <span class="text-[11px] text-[#294970]/80">相機沒畫面？（可用手機原相機拍 QR）</span>
-          <label class="cursor-pointer px-3 py-1.5 bg-[#efe3cf] hover:bg-[#e5d5bc] text-[#294970] border border-[#294970]/25 text-xs font-bold rounded-xl transition flex items-center gap-1.5 active:scale-95">
-            <i data-lucide="image-plus" class="w-3.5 h-3.5 text-[#294970]"></i>
+        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+          <span class="text-[11px] text-slate-500">相機沒畫面？（可用手機原相機拍 QR）</span>
+          <label class="cursor-pointer px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition flex items-center gap-1.5 active:scale-95">
+            <i data-lucide="image-plus" class="w-3.5 h-3.5 text-orange-600"></i>
             <span>拍 QR 照片掃描</span>
             <input type="file" id="qrFileInput" accept="image/*" capture="environment" class="hidden" onchange="handleQrImageFileScan(event)">
           </label>
@@ -140,11 +143,11 @@
       <!-- 背包即時收集進度 -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between px-1">
-          <h3 class="text-xs font-black text-[#1d3554] flex items-center gap-1.5">
-            <i data-lucide="backpack" class="w-4 h-4 text-[#294970]"></i>
+          <h3 class="text-xs font-black text-slate-700 flex items-center gap-1.5">
+            <i data-lucide="backpack" class="w-4 h-4 text-orange-500"></i>
             <span>已收集的科系</span>
           </h3>
-          <button onclick="switchTab('backpack')" class="text-[11px] font-bold text-[#294970] hover:underline">
+          <button onclick="switchTab('backpack')" class="text-[11px] font-bold text-orange-600 hover:underline">
             管理與備份進度 &rarr;
           </button>
         </div>
@@ -154,35 +157,35 @@
 
     <!-- ==================== TAB 2: 關鍵字背包 ==================== -->
     <section id="section-backpack" class="hidden space-y-4">
-      <div class="bg-[#fbf7f0] rounded-3xl p-4 shadow-sm border border-[#294970]/20 flex items-center justify-between">
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-orange-100 flex items-center justify-between">
         <div>
-          <h2 class="text-base font-black text-[#1d3554]">我的關鍵字背包</h2>
-          <p class="text-xs text-[#294970]/75 mt-0.5">建議複製下方「備份碼」以防系統清理</p>
+          <h2 class="text-base font-black text-slate-900">我的關鍵字背包</h2>
+          <p class="text-xs text-slate-500 mt-0.5">建議複製下方「進度網址」以防系統清理</p>
         </div>
         <div class="text-right">
-          <div id="collectedDeptCount" class="text-lg font-black text-[#294970]">0 / 47</div>
-          <div class="text-[10px] font-bold text-[#294970]/65">已解鎖科系</div>
+          <div id="collectedDeptCount" class="text-lg font-black text-orange-600">0 / 47</div>
+          <div class="text-[10px] font-bold text-slate-400">已解鎖科系</div>
         </div>
       </div>
 
       <div id="backpackListContainer" class="space-y-2.5"></div>
 
       <!-- 跨瀏覽器／防遺失備份還原區 -->
-      <div class="bg-[#fbf7f0] border border-[#294970]/25 rounded-2xl p-3.5 space-y-2">
+      <div class="bg-amber-50/95 border border-amber-200 rounded-2xl p-3.5 space-y-2">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-black text-[#294970] flex items-center gap-1">
+          <span class="text-xs font-black text-amber-900 flex items-center gap-1">
             <span>🛡️</span> 防遺失備份碼（換瀏覽器 / 無痕模式用）
           </span>
         </div>
-        <p class="text-[11px] text-[#1d3554]/80 leading-relaxed">
+        <p class="text-[11px] text-amber-800 leading-relaxed">
           擔心不小心清除快取或換瀏覽器？可一鍵複製你的「進度備份碼」，隨時貼上即可 100% 找回收集紀錄！
         </p>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="copyProgressBackupCode()" class="py-2 bg-[#efe3cf] hover:bg-[#e5d5bc] border border-[#294970]/25 text-[#294970] font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition">
+          <button onclick="copyProgressBackupCode()" class="py-2 bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
             <span>複製進度備份碼</span>
           </button>
-          <button onclick="openRestoreCodeModal()" class="py-2 bg-white hover:bg-[#efe3cf]/60 border border-[#294970]/25 text-[#294970] font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition">
+          <button onclick="openRestoreCodeModal()" class="py-2 bg-white hover:bg-sky-50 border border-sky-200 text-sky-700 font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition">
             <i data-lucide="download-cloud" class="w-3.5 h-3.5"></i>
             <span>貼上備份碼還原</span>
           </button>
@@ -190,12 +193,12 @@
       </div>
 
       <div class="pt-1 space-y-2.5">
-        <button onclick="switchTab('craft')" class="w-full py-3.5 bg-gradient-to-r from-[#294970] to-[#3b6394] hover:from-[#1d3554] hover:to-[#294970] text-[#efe3cf] font-black text-sm rounded-2xl shadow-lg shadow-[#294970]/25 flex items-center justify-center gap-2 active:scale-95 transition">
+        <button onclick="switchTab('craft')" class="w-full py-3.5 bg-gradient-to-r from-orange-500 to-orange-700 hover:from-orange-600 hover:to-orange-800 text-white font-black text-sm rounded-2xl shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2 active:scale-95 transition">
           <i data-lucide="pen-tool" class="w-4 h-4"></i>
           <span>前往造句工坊拼名場面</span>
         </button>
 
-        <button onclick="openResetConfirmModal()" class="w-full py-2.5 bg-[#fbf7f0] hover:bg-rose-50 border border-rose-200 text-rose-600 font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition">
+        <button onclick="openResetConfirmModal()" class="w-full py-2.5 bg-white hover:bg-rose-50 border border-rose-200 text-rose-600 font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition">
           <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
           <span>清空重設背包</span>
         </button>
@@ -204,52 +207,52 @@
 
     <!-- ==================== TAB 3: 造句工坊 ==================== -->
     <section id="section-craft" class="hidden space-y-4">
-      <div class="bg-[#fbf7f0] rounded-3xl p-4 shadow-sm border border-[#294970]/20 space-y-3">
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-orange-100 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-black text-[#1d3554]">STEP 02｜選擇句型並填入 3 個關鍵字</h2>
-          <button onclick="resetSelectedSlots()" class="text-[11px] font-bold text-[#294970]/70 hover:text-[#294970] flex items-center gap-1">
+          <h2 class="text-sm font-black text-slate-900">STEP 02｜選擇句型並填入 3 個關鍵字</h2>
+          <button onclick="resetSelectedSlots()" class="text-[11px] font-bold text-slate-400 hover:text-orange-600 flex items-center gap-1">
             <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
             <span>重選關鍵字</span>
           </button>
         </div>
 
         <!-- 三大帳篷區域集章狀態條 -->
-        <div class="bg-[#efe3cf]/70 border border-[#294970]/20 rounded-2xl p-2.5 flex items-center justify-between gap-2">
-          <span class="text-[11px] font-black text-[#1d3554] shrink-0">展區收集進度：</span>
+        <div class="bg-orange-50/80 border border-orange-100 rounded-2xl p-2.5 flex items-center justify-between gap-2">
+          <span class="text-[11px] font-black text-slate-700 shrink-0">展區收集進度：</span>
           <div id="zoneProgressBadges" class="flex items-center gap-1.5 flex-wrap justify-end"></div>
         </div>
 
         <!-- 句型下拉選單 -->
         <div>
-          <label class="block text-[11px] font-bold text-[#294970] mb-1">挑選喜歡的句子模板：</label>
-          <select id="templateSelect" onchange="handleTemplateChange()" class="w-full bg-white border border-[#294970]/25 text-[#1d3554] text-xs font-bold rounded-xl p-2.5 focus:outline-none focus:border-[#294970]">
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">挑選喜歡的句子模板：</label>
+          <select id="templateSelect" onchange="handleTemplateChange()" class="w-full bg-orange-50/70 border border-orange-200 text-slate-800 text-xs font-bold rounded-xl p-2.5 focus:outline-none focus:border-orange-500">
           </select>
         </div>
 
         <!-- 句子組裝預覽框 -->
-        <div class="bg-gradient-to-br from-[#1d3554] to-[#294970] text-[#efe3cf] rounded-2xl p-4 shadow-inner">
-          <div class="text-[10px] font-bold text-[#efe3cf]/80 mb-2 flex items-center justify-between">
+        <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-4 shadow-inner">
+          <div class="text-[10px] font-bold text-orange-300 mb-2 flex items-center justify-between">
             <span>✨ 即時名場面預覽（點擊已選關鍵字可移除）</span>
           </div>
-          <div id="sentencePreviewBox" class="text-sm font-bold leading-loose tracking-wide text-white">
+          <div id="sentencePreviewBox" class="text-sm font-bold leading-loose tracking-wide">
           </div>
         </div>
 
-        <p class="text-[11px] text-[#294970]/85 flex items-center gap-1">
-          <i data-lucide="info" class="w-3.5 h-3.5 text-[#294970] shrink-0"></i>
+        <p class="text-[11px] text-slate-500 flex items-center gap-1">
+          <i data-lucide="info" class="w-3.5 h-3.5 text-orange-500 shrink-0"></i>
           <span>規則：需集滿 <b>A 區、B 區、C 區</b> 三個不同帳篷區域的科系（每區選 1 詞）！</span>
         </p>
       </div>
 
       <!-- 可選關鍵字池 -->
       <div class="space-y-2">
-        <h3 class="text-xs font-black text-[#1d3554] px-1">點擊下方關鍵字填入空格：</h3>
+        <h3 class="text-xs font-black text-slate-700 px-1">點擊下方關鍵字填入空格：</h3>
         <div id="craftKeywordPool" class="space-y-2.5"></div>
       </div>
 
       <!-- 生成紀念卡按鈕 -->
       <div class="pt-2">
-        <button onclick="generateCardFromCraft()" class="w-full py-3.5 bg-gradient-to-r from-[#294970] via-[#345987] to-[#1d3554] hover:from-[#1d3554] hover:to-[#294970] text-[#efe3cf] font-black text-sm rounded-2xl shadow-lg shadow-[#294970]/25 flex items-center justify-center gap-2 active:scale-95 transition">
+        <button onclick="generateCardFromCraft()" class="w-full py-3.5 bg-gradient-to-r from-orange-500 via-orange-600 to-orange-700 hover:from-orange-600 hover:to-orange-800 text-white font-black text-sm rounded-2xl shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2 active:scale-95 transition">
           <i data-lucide="sparkles" class="w-4 h-4"></i>
           <span>完成句子！前往製作專屬紀念卡</span>
         </button>
@@ -258,13 +261,13 @@
 
     <!-- ==================== TAB 4: 專屬紀念卡 & 禮物兌換 ==================== -->
     <section id="section-card" class="hidden space-y-4">
-      <div class="bg-[#fbf7f0] rounded-3xl p-4 shadow-sm border border-[#294970]/20 space-y-3">
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-orange-100 space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-sm font-black text-[#1d3554]">STEP 03｜選擇紀念卡背景</h2>
-            <p class="text-[11px] text-[#294970]/75">可套用官方精選底圖，或自己拍照／上傳</p>
+            <h2 class="text-sm font-black text-slate-900">STEP 03｜選擇紀念卡背景</h2>
+            <p class="text-[11px] text-slate-500">可套用官方精選底圖，或自己拍照／上傳</p>
           </div>
-          <label class="cursor-pointer px-3.5 py-2 bg-[#294970] hover:bg-[#1d3554] text-[#efe3cf] font-black text-xs rounded-xl flex items-center gap-1.5 shadow-sm active:scale-95 transition">
+          <label class="cursor-pointer px-3.5 py-2 bg-orange-500 hover:bg-orange-600 text-white font-black text-xs rounded-xl flex items-center gap-1.5 shadow-sm active:scale-95 transition">
             <i data-lucide="camera" class="w-4 h-4"></i>
             <span>自己拍照 / 上傳</span>
             <input type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="hidden">
@@ -273,73 +276,73 @@
 
         <!-- 官方提供主題底圖選擇器 -->
         <div class="space-y-1.5 pt-1">
-          <div class="text-[11px] font-bold text-[#294970]">或選擇官方精選主題底圖：</div>
+          <div class="text-[11px] font-bold text-slate-500">或選擇官方精選主題底圖：</div>
           <div id="presetThemeSelector" class="grid grid-cols-4 gap-2"></div>
         </div>
 
         <!-- 背景遮罩暗度調整滑桿 -->
-        <div class="flex items-center gap-3 pt-1 border-t border-[#294970]/15">
-          <span class="text-[11px] font-bold text-[#294970] shrink-0">背景暗度</span>
-          <input type="range" id="bgDarknessSlider" min="0.10" max="0.80" step="0.05" value="0.30" oninput="updateCardCanvas()" class="w-full accent-[#294970] h-1.5 bg-[#efe3cf] rounded-lg cursor-pointer">
+        <div class="flex items-center gap-3 pt-1 border-t border-slate-100">
+          <span class="text-[11px] font-bold text-slate-500 shrink-0">背景暗度</span>
+          <input type="range" id="bgDarknessSlider" min="0.10" max="0.80" step="0.05" value="0.35" oninput="updateCardCanvas()" class="w-full accent-orange-500 h-1.5 bg-slate-200 rounded-lg cursor-pointer">
         </div>
       </div>
 
       <!-- 紀念卡預覽區 -->
-      <div class="bg-[#fbf7f0] p-3 rounded-3xl shadow-md border border-[#294970]/20 space-y-2">
-        <div class="relative rounded-2xl overflow-hidden bg-[#1d3554] shadow-inner aspect-[4/5] flex items-center justify-center">
+      <div class="bg-white p-3 rounded-3xl shadow-md border border-orange-100 space-y-2">
+        <div class="relative rounded-2xl overflow-hidden bg-slate-900 shadow-inner aspect-[4/5] flex items-center justify-center">
           <canvas id="cardCanvas" class="hidden"></canvas>
           <img id="cardPreviewImg" alt="我的單車節名場面紀念卡" class="w-full h-full object-contain select-auto">
         </div>
-        <p class="text-[11px] text-center font-bold text-[#294970] bg-[#efe3cf] py-1.5 rounded-xl border border-[#294970]/15">
+        <p class="text-[11px] text-center font-bold text-orange-600 bg-orange-50 py-1.5 rounded-xl">
           👆 手機可以直接長按上方圖片，點選「儲存影像 / 下載圖片」存進相簿！
         </p>
       </div>
 
       <!-- 下載與分享按鈕組 -->
       <div class="space-y-2">
-        <button onclick="downloadCardImage()" class="w-full py-3.5 px-4 bg-gradient-to-r from-[#294970] via-[#345987] to-[#1d3554] hover:from-[#1d3554] hover:to-[#294970] text-[#efe3cf] font-black text-sm rounded-2xl shadow-lg shadow-[#294970]/25 transition active:scale-95 flex items-center justify-center gap-2">
+        <button onclick="downloadCardImage()" class="w-full py-3.5 px-4 bg-gradient-to-r from-orange-500 via-orange-600 to-orange-700 hover:from-orange-600 hover:to-orange-800 text-white font-black text-sm rounded-2xl shadow-lg shadow-orange-500/25 transition active:scale-95 flex items-center justify-center gap-2">
           <i data-lucide="download" class="w-4 h-4"></i>
           <span>儲存專屬紀念卡 (PNG)</span>
         </button>
 
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="openCardInNewTab()" class="py-2.5 bg-[#fbf7f0] border border-[#294970]/25 text-[#294970] hover:bg-white font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5">
+          <button onclick="openCardInNewTab()" class="py-2.5 bg-orange-50 border border-orange-200 text-orange-700 hover:bg-orange-100 font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5">
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
             <span>單獨開圖儲存</span>
           </button>
-          <button onclick="shareOrCopyCard()" class="py-2.5 bg-[#fbf7f0] border border-[#294970]/25 text-[#294970] hover:bg-white font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5">
+          <button onclick="shareOrCopyCard()" class="py-2.5 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5">
             <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
             <span>複製句子分享</span>
           </button>
         </div>
 
-        <button onclick="restartSentenceMaking()" class="w-full py-2.5 bg-[#fbf7f0] border border-[#294970]/20 text-[#1d3554] hover:bg-white font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5">
-          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-[#294970]"></i>
+        <button onclick="restartSentenceMaking()" class="w-full py-2.5 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-orange-500"></i>
           <span>返回重新造句</span>
         </button>
 
         <!-- 工作人員兌換核銷專區 (限一機兌換一次 + 防偽動態憑證) -->
-        <div id="staffRedeemSection" class="mt-4 pt-4 border-t-2 border-dashed border-[#294970]/25">
+        <div id="staffRedeemSection" class="mt-4 pt-4 border-t-2 border-dashed border-slate-200">
           <!-- 尚未兌換狀態 -->
-          <div id="redeemPendingBox" class="bg-[#fbf7f0] border-2 border-[#294970]/30 rounded-2xl p-4 space-y-2.5 shadow-xs">
+          <div id="redeemPendingBox" class="bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-2xl p-4 space-y-2.5 shadow-xs">
             <div class="flex items-start justify-between gap-3">
               <div>
-                <div class="text-sm font-black text-[#1d3554] flex items-center gap-1.5">
+                <div class="text-sm font-black text-emerald-950 flex items-center gap-1.5">
                   <span>🎁</span> 服務台限定小禮物兌換
                 </div>
-                <p class="text-[11px] text-[#294970]/85 mt-1 leading-relaxed">
-                  集齊三區關鍵字並完成造句後，請至大會服務台出示此畫面，由<b>工作人員點擊核銷按鈕並輸入密碼</b>領取禮物（每支手機嚴格限領一次）。
+                <p class="text-[11px] text-emerald-800 mt-1 leading-relaxed">
+                  集齊三區關鍵字並完成造句後，請至大會服務台出示此畫面，由<b>工作人員點擊核銷按鈕並輸入密碼</b>領取禮物。
                 </p>
               </div>
             </div>
-            <button onclick="openStaffRedeemModal()" class="w-full py-3 bg-[#294970] hover:bg-[#1d3554] text-[#efe3cf] text-xs font-black rounded-xl shadow-md shadow-[#294970]/20 flex items-center justify-center gap-1.5 active:scale-95 transition">
+            <button onclick="openStaffRedeemModal()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black rounded-xl shadow-md shadow-emerald-600/20 flex items-center justify-center gap-1.5 active:scale-95 transition">
               <i data-lucide="shield-check" class="w-4 h-4"></i>
-              <span>工作人員核銷兌換（限領一次）</span>
+              <span>工作人員核銷兌換</span>
             </button>
           </div>
 
           <!-- 已完成核銷狀態 (永久鎖定 + 動態防偽憑證) -->
-          <div id="redeemCompletedBox" class="hidden bg-[#1d3554] text-[#efe3cf] rounded-2xl p-4 border-2 border-emerald-500 redeem-verified-card shadow-lg space-y-2.5">
+          <div id="redeemCompletedBox" class="hidden bg-slate-900 text-white rounded-2xl p-4 border-2 border-emerald-500 redeem-verified-card shadow-lg space-y-2.5">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
@@ -347,13 +350,13 @@
                 </div>
                 <div>
                   <div class="text-xs font-black text-emerald-400">✅ 此手機已完成禮物兌換</div>
-                  <div class="text-[10px] text-[#efe3cf]/70">系統已鎖定本裝置兌獎資格</div>
+                  <div class="text-[10px] text-slate-400">禮物已核銷完成</div>
                 </div>
               </div>
-              <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full font-black border border-emerald-500/40">已核銷鎖定</span>
+              <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full font-black border border-emerald-500/40">已核銷</span>
             </div>
-            <div class="bg-[#294970]/90 rounded-xl p-2.5 flex items-center justify-between text-[11px] font-mono border border-[#efe3cf]/20">
-              <span id="redeemTimestampText" class="text-[#efe3cf]">時間：--</span>
+            <div class="bg-slate-800/90 rounded-xl p-2.5 flex items-center justify-between text-[11px] font-mono border border-slate-700">
+              <span id="redeemTimestampText" class="text-slate-300">時間：--</span>
               <span id="redeemCodeText" class="text-amber-300 font-bold">序號：--</span>
             </div>
           </div>
@@ -364,21 +367,21 @@
   </main>
 
   <!-- 底部固定分頁導覽列 -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#efe3cf]/95 backdrop-blur-md border-t border-[#294970]/20 px-2 py-1.5 shadow-[0_-4px_15px_rgba(41,73,112,0.06)]">
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-orange-100 px-2 py-1.5 shadow-[0_-4px_15px_rgba(0,0,0,0.03)]">
     <div class="max-w-md mx-auto grid grid-cols-4 gap-1">
-      <button id="tab-btn-collect" onclick="switchTab('collect')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#efe3cf] bg-[#294970] shadow-xs transition">
+      <button id="tab-btn-collect" onclick="switchTab('collect')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-orange-600 bg-orange-50 transition">
         <i data-lucide="scan-line" class="w-5 h-5"></i>
         <span class="text-[10px] font-black mt-0.5">攤位掃碼</span>
       </button>
-      <button id="tab-btn-backpack" onclick="switchTab('backpack')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#294970]/75 hover:bg-white/50 transition">
+      <button id="tab-btn-backpack" onclick="switchTab('backpack')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:bg-slate-50 transition">
         <i data-lucide="backpack" class="w-5 h-5"></i>
         <span class="text-[10px] font-black mt-0.5">關鍵字背包</span>
       </button>
-      <button id="tab-btn-craft" onclick="switchTab('craft')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#294970]/75 hover:bg-white/50 transition">
+      <button id="tab-btn-craft" onclick="switchTab('craft')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:bg-slate-50 transition">
         <i data-lucide="pen-tool" class="w-5 h-5"></i>
         <span class="text-[10px] font-black mt-0.5">造句工坊</span>
       </button>
-      <button id="tab-btn-card" onclick="switchTab('card')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#294970]/75 hover:bg-white/50 transition">
+      <button id="tab-btn-card" onclick="switchTab('card')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:bg-slate-50 transition">
         <i data-lucide="image" class="w-5 h-5"></i>
         <span class="text-[10px] font-black mt-0.5">專屬紀念卡</span>
       </button>
@@ -388,34 +391,34 @@
   <!-- ==================== MODALS 彈跳視窗區 ==================== -->
 
   <!-- MODAL 1: 收集成功彈窗 -->
-  <div id="collectSuccessModal" class="fixed inset-0 z-50 bg-[#1d3554]/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-[#fbf7f0] border-2 border-[#294970]/25 rounded-3xl max-w-xs w-full p-6 text-center shadow-2xl space-y-4">
-      <div class="w-14 h-14 bg-[#efe3cf] text-[#294970] rounded-full flex items-center justify-center mx-auto text-3xl border border-[#294970]/20">
+  <div id="collectSuccessModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xs w-full p-6 text-center shadow-2xl space-y-4">
+      <div class="w-14 h-14 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center mx-auto text-3xl">
         🎉
       </div>
       <div>
-        <h3 class="text-lg font-black text-[#1d3554]">收集成功！</h3>
-        <p id="modalCollectedDeptName" class="text-xs font-bold text-[#294970] mt-1"></p>
+        <h3 class="text-lg font-black text-slate-900">收集成功！</h3>
+        <p id="modalCollectedDeptName" class="text-xs font-bold text-orange-600 mt-1"></p>
       </div>
       <div id="modalCollectedKeywords" class="flex flex-wrap justify-center gap-1.5 py-1"></div>
-      <button onclick="closeCollectSuccessModal()" class="w-full py-3 bg-[#294970] hover:bg-[#1d3554] text-[#efe3cf] font-black text-xs rounded-2xl shadow-md transition">
+      <button onclick="closeCollectSuccessModal()" class="w-full py-3 bg-orange-500 hover:bg-orange-600 text-white font-black text-xs rounded-2xl shadow-md transition">
         收入背包，繼續探索！
       </button>
     </div>
   </div>
 
   <!-- MODAL 2: 重設背包確認視窗 -->
-  <div id="resetConfirmModal" class="fixed inset-0 z-50 bg-[#1d3554]/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-[#fbf7f0] rounded-3xl max-w-xs w-full p-5 text-center shadow-2xl space-y-4">
+  <div id="resetConfirmModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xs w-full p-5 text-center shadow-2xl space-y-4">
       <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto">
         <i data-lucide="alert-triangle" class="w-6 h-6"></i>
       </div>
       <div>
-        <h3 class="text-base font-black text-[#1d3554]">確定要清空背包嗎？</h3>
-        <p class="text-xs text-[#294970]/80 mt-1">清空後所有已收集的科系關鍵字將會移除，需要重新掃描才能獲得喔！</p>
+        <h3 class="text-base font-black text-slate-900">確定要清空背包嗎？</h3>
+        <p class="text-xs text-slate-500 mt-1">清空後所有已收集的科系關鍵字將會移除，需要重新掃描才能獲得喔！</p>
       </div>
       <div class="flex gap-2">
-        <button onclick="closeResetConfirmModal()" class="flex-1 py-2.5 bg-[#efe3cf] hover:bg-[#e5d5bc] text-[#1d3554] font-bold rounded-xl text-xs transition">
+        <button onclick="closeResetConfirmModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition">
           先不要
         </button>
         <button onclick="confirmResetBackpack()" class="flex-1 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs transition">
@@ -426,21 +429,21 @@
   </div>
 
   <!-- MODAL 2.5: 輸入進度還原碼視窗 -->
-  <div id="restoreCodeModal" class="fixed inset-0 z-50 bg-[#1d3554]/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-[#fbf7f0] rounded-3xl max-w-xs w-full p-5 text-center shadow-2xl space-y-4">
-      <div class="w-12 h-12 bg-[#efe3cf] text-[#294970] rounded-full flex items-center justify-center mx-auto border border-[#294970]/20">
+  <div id="restoreCodeModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xs w-full p-5 text-center shadow-2xl space-y-4">
+      <div class="w-12 h-12 bg-sky-100 text-sky-600 rounded-full flex items-center justify-center mx-auto">
         <i data-lucide="key-round" class="w-6 h-6"></i>
       </div>
       <div>
-        <h3 class="text-base font-black text-[#1d3554]">還原收集進度</h3>
-        <p class="text-xs text-[#294970]/80 mt-1">請貼上先前複製的「進度備份碼」（例如 <code class="bg-[#efe3cf] px-1 rounded">BF:fllo,chem</code>）：</p>
+        <h3 class="text-base font-black text-slate-900">還原收集進度</h3>
+        <p class="text-xs text-slate-500 mt-1">請貼上先前複製的「進度備份碼」（例如 <code class="bg-slate-100 px-1 rounded">BF:fllo,chem.a1b2c3d4</code>）：</p>
       </div>
-      <input type="text" id="restoreCodeInput" placeholder="貼上 BF:... 備份碼" class="w-full text-center font-mono text-xs font-bold bg-white border-2 border-[#294970]/25 focus:border-[#294970] rounded-xl py-2.5 px-3 focus:outline-none">
+      <input type="text" id="restoreCodeInput" placeholder="貼上 BF:... 備份碼" class="w-full text-center font-mono text-xs font-bold bg-slate-50 border-2 border-slate-200 focus:border-sky-500 rounded-xl py-2.5 px-3 focus:outline-none">
       <div class="flex gap-2">
-        <button onclick="document.getElementById('restoreCodeModal').classList.add('hidden')" class="flex-1 py-2.5 bg-[#efe3cf] hover:bg-[#e5d5bc] text-[#1d3554] font-bold rounded-xl text-xs transition">
+        <button onclick="document.getElementById('restoreCodeModal').classList.add('hidden')" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition">
           取消
         </button>
-        <button onclick="applyProgressBackupCode()" class="flex-1 py-2.5 bg-[#294970] hover:bg-[#1d3554] text-[#efe3cf] font-bold rounded-xl text-xs transition shadow-md">
+        <button onclick="applyProgressBackupCode()" class="flex-1 py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl text-xs transition shadow-md">
           立即還原
         </button>
       </div>
@@ -448,23 +451,23 @@
   </div>
 
   <!-- MODAL 3: 工作人員密碼核銷視窗 -->
-  <div id="staffRedeemModal" class="fixed inset-0 z-50 bg-[#1d3554]/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-[#fbf7f0] rounded-3xl max-w-xs w-full p-5 text-center shadow-2xl space-y-4">
-      <div class="w-12 h-12 bg-[#efe3cf] text-[#294970] rounded-full flex items-center justify-center mx-auto border border-[#294970]/20">
+  <div id="staffRedeemModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xs w-full p-5 text-center shadow-2xl space-y-4">
+      <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
         <i data-lucide="shield-check" class="w-6 h-6"></i>
       </div>
       <div>
-        <h3 class="text-base font-black text-[#1d3554]">工作人員兌獎核銷</h3>
-        <p class="text-xs text-[#294970]/80 mt-1">請確認玩家已收集 A、B、C 三區並完成紀念卡，輸入工作人員密碼後此手機將永久鎖定為已兌換：</p>
+        <h3 class="text-base font-black text-slate-900">工作人員兌獎核銷</h3>
+        <p class="text-xs text-slate-500 mt-1">請確認玩家已收集 A、B、C 三區並完成紀念卡，輸入工作人員密碼後即完成核銷：</p>
       </div>
       <div>
-        <input type="password" inputmode="numeric" id="staffPinInput" placeholder="請輸入核銷密碼" class="w-full text-center tracking-widest text-base font-black bg-white border-2 border-[#294970]/25 focus:border-[#294970] rounded-xl py-2.5 px-3 focus:outline-none">
+        <input type="password" inputmode="numeric" id="staffPinInput" placeholder="請輸入核銷密碼" class="w-full text-center tracking-widest text-base font-black bg-slate-50 border-2 border-slate-200 focus:border-emerald-500 rounded-xl py-2.5 px-3 focus:outline-none">
       </div>
       <div class="flex gap-2">
-        <button onclick="closeStaffRedeemModal()" class="flex-1 py-2.5 bg-[#efe3cf] hover:bg-[#e5d5bc] text-[#1d3554] font-bold rounded-xl text-xs transition">
+        <button onclick="closeStaffRedeemModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition">
           取消
         </button>
-        <button onclick="verifyAndRedeemGift()" class="flex-1 py-2.5 bg-[#294970] hover:bg-[#1d3554] text-[#efe3cf] font-bold rounded-xl text-xs transition shadow-md">
+        <button onclick="verifyAndRedeemGift()" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition shadow-md">
           確認核銷發獎
         </button>
       </div>
@@ -472,67 +475,67 @@
   </div>
 
   <!-- MODAL 4: 玩法說明視窗（首次進入自動跳出） -->
-  <div id="rulesModal" class="fixed inset-0 z-50 bg-[#1d3554]/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-[#fbf7f0] rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto border border-[#294970]/20">
-      <div class="flex items-center justify-between border-b border-[#294970]/15 pb-3">
-        <h3 class="text-base font-black text-[#1d3554] flex items-center gap-1.5">
+  <div id="rulesModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-black text-slate-900 flex items-center gap-1.5">
           <span>🎮</span> 玩法說明與規則
         </h3>
-        <button onclick="closeRulesModal()" class="p-1 text-[#294970]/60 hover:text-[#294970]">
+        <button onclick="closeRulesModal()" class="p-1 text-slate-400 hover:text-slate-600">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <div class="space-y-3 text-xs text-[#1d3554]/85 leading-relaxed">
-        <div class="bg-[#efe3cf]/65 p-3 rounded-2xl border border-[#294970]/15">
-          <div class="font-black text-[#294970] mb-0.5">STEP 01｜站內直接掃描收集 🔍</div>
+      <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
+        <div class="bg-orange-50/70 p-3 rounded-2xl border border-orange-100">
+          <div class="font-black text-orange-800 mb-0.5">STEP 01｜站內直接掃描收集 🔍</div>
           <p>請直接點擊本網頁<b>「開啟相機掃碼」</b>掃描現場 QR Code（不要用外部相機跳出新分頁），一次解鎖該系 3 個關鍵字！</p>
         </div>
-        <div class="bg-[#efe3cf]/65 p-3 rounded-2xl border border-[#294970]/15">
-          <div class="font-black text-[#294970] mb-0.5">STEP 02｜跨區拼出名場面 ✍️</div>
+        <div class="bg-orange-50/70 p-3 rounded-2xl border border-orange-100">
+          <div class="font-black text-orange-800 mb-0.5">STEP 02｜跨區拼出名場面 ✍️</div>
           <p>需收集包含 <b>A 區、B 區、C 區</b> 三個不同帳篷區域的科系，每區挑選 1 個關鍵字填入句子空格！</p>
         </div>
-        <div class="bg-[#efe3cf]/65 p-3 rounded-2xl border border-[#294970]/15">
-          <div class="font-black text-[#294970] mb-0.5">STEP 03｜挑選底圖或拍下故事 📸</div>
+        <div class="bg-orange-50/70 p-3 rounded-2xl border border-orange-100">
+          <div class="font-black text-orange-800 mb-0.5">STEP 03｜挑選底圖或拍下故事 📸</div>
           <p>可直接使用官方精選底圖，或自己拍攝現場照片作為背景，打造專屬紀念卡！</p>
         </div>
-        <div class="bg-[#294970]/10 p-3 rounded-2xl border border-[#294970]/25">
-          <div class="font-black text-[#1d3554] mb-0.5">STEP 04｜服務台核銷換小禮物 🎁</div>
-          <p>完成專屬紀念卡後，前往服務台出示畫面由工作人員輸入密碼核銷，即可兌換小禮物（每支手機限領一次）。</p>
+        <div class="bg-emerald-50/80 p-3 rounded-2xl border border-emerald-200">
+          <div class="font-black text-emerald-900 mb-0.5">STEP 04｜服務台核銷換小禮物 🎁</div>
+          <p>完成專屬紀念卡後，前往服務台出示畫面由工作人員輸入密碼核銷，即可兌換小禮物。</p>
         </div>
-        <div class="bg-white/80 p-2.5 rounded-xl text-[11px] text-[#294970]/80 flex items-start gap-1.5 border border-[#294970]/10">
+        <div class="bg-slate-100 p-2.5 rounded-xl text-[11px] text-slate-500 flex items-start gap-1.5">
           <span>💡</span>
-          <span>建議使用 Safari 或 Chrome 一般分頁遊玩，若需中途關閉網頁，可先在背包點「複製進度備份碼」保存紀錄！</span>
+          <span>建議使用 Safari 或 Chrome 一般分頁遊玩，若需中途關閉網頁，可先在首頁點「複製進度網址」保存紀錄！</span>
         </div>
       </div>
 
-      <button onclick="closeRulesModal()" class="w-full py-3 bg-[#294970] hover:bg-[#1d3554] text-[#efe3cf] font-black text-xs rounded-2xl transition active:scale-95">
+      <button onclick="closeRulesModal()" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-black text-xs rounded-2xl transition active:scale-95">
         我知道了，開始收集！
       </button>
     </div>
   </div>
 
   <!-- MODAL 5: 開發模擬器 & 47系 QR Code 一鍵產生器視窗 -->
-  <div id="devSimulatorModal" class="fixed inset-0 z-50 bg-[#1d3554]/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-[#fbf7f0] rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-3 max-h-[88vh] flex flex-col border border-[#294970]/20">
-      <div class="flex items-center justify-between border-b border-[#294970]/15 pb-2.5 shrink-0">
+  <div id="devSimulatorModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-3 max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5 shrink-0">
         <div>
-          <h3 class="text-sm font-black text-[#1d3554] flex items-center gap-1.5">
+          <h3 class="text-sm font-black text-slate-900 flex items-center gap-1.5">
             <span>🛠️</span> 主辦測試與 QR Code 產生器
           </h3>
-          <p class="text-[10px] text-[#294970]/75">可模擬掃碼，或一鍵下載各系攤位專屬 QR Code</p>
+          <p class="text-[10px] text-slate-500">可模擬掃碼，或一鍵下載各系攤位專屬 QR Code</p>
         </div>
-        <button onclick="closeDevSimulatorModal()" class="p-1 text-[#294970]/60 hover:text-[#294970]">
+        <button onclick="closeDevSimulatorModal()" class="p-1 text-slate-400 hover:text-slate-600">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
       <!-- 模式切換分頁 -->
-      <div class="grid grid-cols-2 gap-1 bg-[#efe3cf] p-1 rounded-xl shrink-0">
-        <button id="devSubTabSim" onclick="switchDevSubTab('sim')" class="py-1.5 text-xs font-black rounded-lg bg-[#294970] text-[#efe3cf] shadow-sm transition">
+      <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl shrink-0">
+        <button id="devSubTabSim" onclick="switchDevSubTab('sim')" class="py-1.5 text-xs font-black rounded-lg bg-white text-slate-900 shadow-sm transition">
           🧪 模擬掃碼收集
         </button>
-        <button id="devSubTabQr" onclick="switchDevSubTab('qr')" class="py-1.5 text-xs font-black rounded-lg text-[#294970] hover:text-[#1d3554] transition">
+        <button id="devSubTabQr" onclick="switchDevSubTab('qr')" class="py-1.5 text-xs font-black rounded-lg text-slate-500 hover:text-slate-800 transition">
           📱 產生各系 QR Code
         </button>
       </div>
@@ -543,30 +546,30 @@
 
       <!-- 分頁 B：QR Code 產生器面板 -->
       <div id="devQrGeneratorPanel" class="hidden flex-1 overflow-y-auto space-y-3 pr-1">
-        <div class="bg-[#efe3cf]/70 border border-[#294970]/20 rounded-xl p-2.5 space-y-1.5">
-          <label class="block text-[10px] font-black text-[#294970]">網站基礎網址（自動偵測當前網址，可自行修改）：</label>
-          <input type="text" id="qrBaseUrlInput" oninput="updateSelectedDeptQrPreview()" class="w-full text-[11px] font-mono bg-white border border-[#294970]/30 rounded-lg px-2.5 py-1.5 text-[#1d3554] focus:outline-none">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 space-y-1.5">
+          <label class="block text-[10px] font-black text-amber-900">網站基礎網址（自動偵測當前網址，可自行修改）：</label>
+          <input type="text" id="qrBaseUrlInput" oninput="updateSelectedDeptQrPreview()" class="w-full text-[11px] font-mono bg-white border border-amber-300 rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-none">
         </div>
 
         <div class="space-y-1">
-          <label class="block text-[11px] font-bold text-[#294970]">選擇要產生 QR Code 的科系：</label>
-          <select id="qrDeptSelect" onchange="updateSelectedDeptQrPreview()" class="w-full bg-white border border-[#294970]/25 rounded-xl p-2 text-xs font-bold text-[#1d3554]">
+          <label class="block text-[11px] font-bold text-slate-600">選擇要產生 QR Code 的科系：</label>
+          <select id="qrDeptSelect" onchange="updateSelectedDeptQrPreview()" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-bold text-slate-800">
           </select>
         </div>
 
         <!-- QR Code 預覽與下載卡片 -->
-        <div class="bg-white border-2 border-[#294970]/25 rounded-2xl p-4 flex flex-col items-center text-center space-y-2.5 shadow-sm">
-          <div id="qrTargetTitle" class="text-sm font-black text-[#1d3554]">外文系（A 區）</div>
+        <div class="bg-white border-2 border-slate-200 rounded-2xl p-4 flex flex-col items-center text-center space-y-2.5 shadow-sm">
+          <div id="qrTargetTitle" class="text-sm font-black text-slate-900">外文系（A 區）</div>
           <div id="qrcodeRenderTarget" class="p-2 bg-white rounded-xl border border-slate-100 flex items-center justify-center"></div>
           <div id="qrTargetUrlText" class="text-[10px] font-mono text-slate-400 break-all px-2"></div>
-          <button onclick="downloadGeneratedDeptQr()" class="w-full py-2.5 bg-[#294970] hover:bg-[#1d3554] text-[#efe3cf] font-black text-xs rounded-xl flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition">
+          <button onclick="downloadGeneratedDeptQr()" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-black text-xs rounded-xl flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
             <span>下載此科系專屬 QR Code (PNG)</span>
           </button>
         </div>
       </div>
 
-      <div class="pt-2 border-t border-[#294970]/15 shrink-0 text-[10px] text-[#294970]/65 text-center">
+      <div class="pt-2 border-t border-slate-100 shrink-0 text-[10px] text-slate-400 text-center">
         正式上線請將程式碼上方 IS_DEV_MODE 設為 false
       </div>
     </div>
@@ -596,16 +599,16 @@
     };
 
     const PRESET_CARD_THEMES = [
-      { id: "cream",  name: "單車暖沙米", colors: ["#efe3cf", "#e2d1b5", "#cbb592"], icon: "🚲", thumbBg: "from-[#efe3cf] to-[#d6c2a1]", isLight: true },
-      { id: "navy",   name: "深海學院藍", colors: ["#294970", "#3b6394", "#162942"], icon: "🏛️", thumbBg: "from-[#294970] to-[#3b6394]", isLight: false },
-      { id: "banyan", name: "成大榕園綠", colors: ["#059669", "#10b981", "#064e3b"], icon: "🌳", thumbBg: "from-emerald-600 to-teal-500", isLight: false },
-      { id: "sunset", name: "府城夕陽紫", colors: ["#7c3aed", "#ec4899", "#4c1d95"], icon: "🌇", thumbBg: "from-violet-600 to-pink-500", isLight: false }
+      { id: "orange", name: "活力單車橙", colors: ["#ea580c", "#f59e0b", "#9a3412"], icon: "🚲", thumbBg: "from-[#ea580c] to-[#f59e0b]" },
+      { id: "banyan", name: "成大榕園綠", colors: ["#059669", "#10b981", "#064e3b"], icon: "🌳", thumbBg: "from-emerald-600 to-teal-500" },
+      { id: "sunset", name: "府城夕陽紫", colors: ["#7c3aed", "#ec4899", "#4c1d95"], icon: "🌇", thumbBg: "from-violet-600 to-pink-500" },
+      { id: "night",  name: "星空夜騎藍", colors: ["#1d4ed8", "#0284c7", "#0f172a"], icon: "✨", thumbBg: "from-blue-700 to-slate-900" }
     ];
 
     const KEYWORD_COLORS = [
-      { bg: "#294970", text: "#efe3cf", name: "學院深藍" },
-      { bg: "#3b6394", text: "#ffffff", name: "晴空蔚藍" },
-      { bg: "#b45309", text: "#ffffff", name: "暖陽琥珀" }
+      { bg: "#294970", text: "#ffffff", name: "活力橘" },
+      { bg: "#8d6e3f", text: "#ffffff", name: "成大藍" },
+      { bg: "#4f78a8", text: "#ffffff", name: "魅力紫" }
     ];
 
     const SENTENCE_TEMPLATES = [
@@ -682,7 +685,7 @@
     ];
 
     /* =====================================================================
-       2. 核心全域狀態與七重持久化儲存引擎
+       2. 核心全域狀態與七重持久化儲存引擎 (含專屬接續網址生成)
        ===================================================================== */
     const state = {
       backpack: [],
@@ -691,9 +694,26 @@
       isScannerActive: false,
       html5QrScanner: null,
       cardBackgroundImage: null,
-      selectedPresetThemeId: "cream",
+      selectedPresetThemeId: "orange",
       redeemInfo: null
     };
+
+    // 載入完成前禁止寫入，避免「還沒讀到舊資料就用空陣列覆蓋」造成進度歸零
+    let persistenceReady = false;
+
+    function withTimeout(promise, ms, fallback = null) {
+      return Promise.race([
+        promise,
+        new Promise(resolve => setTimeout(() => resolve(fallback), ms))
+      ]).catch(() => fallback);
+    }
+
+    function collectIdsFromList(list, targetSet) {
+      if (!Array.isArray(list)) return;
+      list.forEach(item => {
+        if (item && typeof item.deptId === "string") targetSet.add(item.deptId.toLowerCase());
+      });
+    }
 
     function openIndexedDB() {
       return new Promise((resolve, reject) => {
@@ -790,12 +810,13 @@
       return null;
     }
 
+    // 同步將進度更新到網址列 Hash（同時保留原有 query）
     function syncStateToUrlHash() {
       try {
         const uniqueDeptIds = Array.from(new Set(state.backpack.map(i => i.deptId)));
         const params = new URLSearchParams();
         if (uniqueDeptIds.length > 0) {
-          params.set("bf", uniqueDeptIds.join(","));
+          params.set("bf", uniqueDeptIds.join(",") + "." + makeBackupChecksum(uniqueDeptIds));
         }
         if (state.redeemInfo && state.redeemInfo.redeemed) {
           params.set("rd", state.redeemInfo.code || "1");
@@ -807,6 +828,7 @@
     }
 
     function saveBackpackToStorage() {
+      if (!persistenceReady) return;
       const jsonStr = JSON.stringify(state.backpack);
       try {
         localStorage.setItem(STORAGE_KEY, jsonStr);
@@ -850,59 +872,57 @@
     async function loadAllPersistentData() {
       let mergedDeptIds = new Set();
 
+      // 1. 網址 Hash (#bf=fllo,chem,ee) 或 Query (?bf=fllo,chem,ee)
       try {
         const searchParams = new URLSearchParams(window.location.search);
         const qBf = searchParams.get("bf");
-        if (qBf) qBf.split(",").filter(Boolean).forEach(id => mergedDeptIds.add(id.toLowerCase()));
+        if (qBf) parseSignedIdList(qBf).forEach(id => mergedDeptIds.add(id.toLowerCase()));
 
         if (window.location.hash && window.location.hash.length > 1) {
           const hashParams = new URLSearchParams(window.location.hash.slice(1));
           const hBf = hashParams.get("bf");
-          if (hBf) hBf.split(",").filter(Boolean).forEach(id => mergedDeptIds.add(id.toLowerCase()));
+          if (hBf) parseSignedIdList(hBf).forEach(id => mergedDeptIds.add(id.toLowerCase()));
         }
       } catch (e) {}
 
+      // 2. localStorage / sessionStorage
       try {
         const lsRaw = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
         if (lsRaw) {
           const arr = JSON.parse(lsRaw);
-          if (Array.isArray(arr)) arr.forEach(item => mergedDeptIds.add(item.deptId.toLowerCase()));
+          collectIdsFromList(arr, mergedDeptIds);
         }
       } catch (e) {}
 
-      const idbData = await loadFromIndexedDB(STORAGE_KEY);
-      if (idbData && Array.isArray(idbData)) {
-        idbData.forEach(item => mergedDeptIds.add(item.deptId.toLowerCase()));
-      }
+      // 3. IndexedDB
+      const idbData = await withTimeout(loadFromIndexedDB(STORAGE_KEY), 2000);
+      collectIdsFromList(idbData, mergedDeptIds);
 
-      const cacheData = await loadFromCacheStorage(STORAGE_KEY);
-      if (cacheData && Array.isArray(cacheData)) {
-        cacheData.forEach(item => mergedDeptIds.add(item.deptId.toLowerCase()));
-      }
+      // 4. Cache Storage
+      const cacheData = await withTimeout(loadFromCacheStorage(STORAGE_KEY), 2000);
+      collectIdsFromList(cacheData, mergedDeptIds);
 
+      // 5. window.name
       const winData = loadWindowNameBackup();
-      if (winData && Array.isArray(winData.backpack)) {
-        winData.backpack.forEach(item => mergedDeptIds.add(item.deptId.toLowerCase()));
-      }
+      if (winData) collectIdsFromList(winData.backpack, mergedDeptIds);
 
+      // 6. Cookie
       const cookieDepts = getBackupCookie("bf_depts_v4") || getBackupCookie("bf_depts_v3");
       if (cookieDepts) {
         cookieDepts.split(",").filter(Boolean).forEach(id => mergedDeptIds.add(id.toLowerCase()));
       }
 
       state.backpack = hydrateBackpackFromDeptIds(Array.from(mergedDeptIds));
-      if (state.backpack.length > 0) {
-        saveBackpackToStorage();
-      }
 
+      // 讀取兌獎核銷鎖定紀錄
       let loadedRedeem = null;
       try {
         const lsRedeem = localStorage.getItem(REDEEM_STORAGE_KEY) || sessionStorage.getItem(REDEEM_STORAGE_KEY);
         if (lsRedeem) loadedRedeem = JSON.parse(lsRedeem);
       } catch (e) {}
 
-      if (!loadedRedeem) loadedRedeem = await loadFromIndexedDB(REDEEM_STORAGE_KEY);
-      if (!loadedRedeem) loadedRedeem = await loadFromCacheStorage(REDEEM_STORAGE_KEY);
+      if (!loadedRedeem) loadedRedeem = await withTimeout(loadFromIndexedDB(REDEEM_STORAGE_KEY), 2000);
+      if (!loadedRedeem) loadedRedeem = await withTimeout(loadFromCacheStorage(REDEEM_STORAGE_KEY), 2000);
       if (!loadedRedeem && winData && winData.redeemInfo) loadedRedeem = winData.redeemInfo;
       if (!loadedRedeem) {
         const cookieRedeem = getBackupCookie("bf_redeemed_v4") || getBackupCookie("bf_redeemed_v3");
@@ -919,9 +939,77 @@
       }
 
       state.redeemInfo = loadedRedeem || null;
+
+      // 全部讀完才開放寫入，並把合併後的結果同步回各儲存層
+      persistenceReady = true;
+      if (state.backpack.length > 0) saveBackpackToStorage();
       if (state.redeemInfo && state.redeemInfo.redeemed) {
         saveRedeemStateToStorage();
       }
+    }
+
+    // 先用 localStorage 立刻畫出畫面，不必等 IndexedDB / Cache（iOS 有時會卡很久）
+    function quickPreloadFromLocalStorage() {
+      try {
+        const ids = new Set();
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) collectIdsFromList(JSON.parse(raw), ids);
+        state.backpack = hydrateBackpackFromDeptIds(Array.from(ids));
+        const rd = localStorage.getItem(REDEEM_STORAGE_KEY);
+        if (rd) state.redeemInfo = JSON.parse(rd);
+      } catch (e) {}
+    }
+
+    function requestPersistentStorage() {
+      try {
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+      } catch (e) {}
+    }
+
+    // LINE / IG / FB 內建瀏覽器關閉後資料常被清掉，主動提醒玩家
+    function showInAppBrowserWarning() {
+      const ua = navigator.userAgent || "";
+      if (!/Line\/|FBAN|FBAV|Instagram|MicroMessenger|Threads/i.test(ua)) return;
+      const header = document.querySelector("header");
+      if (!header) return;
+      const bar = document.createElement("div");
+      bar.className = "bg-red-50 border border-red-200 text-red-800 text-[11px] font-bold rounded-2xl p-3";
+      bar.style.cssText = "width:calc(100% - 2rem);max-width:28rem;margin:12px auto 0;";
+      bar.innerText = "⚠️ 你正在 App 內建瀏覽器（LINE / IG / FB）中開啟，關閉後進度可能消失。請點右上角「⋯」改用 Safari / Chrome 開啟，或先到背包頁複製進度備份碼。";
+      header.insertAdjacentElement("afterend", bar);
+    }
+
+    // 備份碼防偽：把「科系清單 + 專屬暗號」算成檢查碼，亂改科系代碼就會驗證失敗
+    // ⚠️ 上線前請把下面這串文字改成你自己的（隨便打一串，不要告訴玩家）
+    const BACKUP_SALT = "bf-2026-change-this-secret";
+
+    function makeBackupChecksum(ids) {
+      const str = BACKUP_SALT + "|" + ids.map(x => String(x).toLowerCase()).sort().join(",");
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+    }
+
+    // QR 專屬驗證碼：沒有帶正確驗證碼的網址 / QR 不會被收集
+    function isValidDeptToken(deptId, token) {
+      if (!deptId || !token) return false;
+      return String(token).trim().toLowerCase() === makeBackupChecksum(["#qr#" + deptId]);
+    }
+
+    // 驗證「科系清單.檢查碼」格式（用於網址 #bf=），驗證失敗就當作空清單
+    function parseSignedIdList(str) {
+      if (!str) return [];
+      const dot = str.lastIndexOf(".");
+      if (dot < 0) return [];
+      const ids = str.slice(0, dot).split(",").map(x => x.trim()).filter(Boolean);
+      const chk = str.slice(dot + 1).trim().toLowerCase();
+      return chk === makeBackupChecksum(ids) ? ids : [];
     }
 
     function copyProgressBackupCode() {
@@ -930,14 +1018,19 @@
         showToast("背包目前還是空的，先收集幾個科系再複製吧！");
         return;
       }
-      const code = "BF:" + uniqueDeptIds.join(",");
+      const code = "BF:" + uniqueDeptIds.join(",") + "." + makeBackupChecksum(uniqueDeptIds);
       const tempInput = document.createElement("textarea");
       tempInput.value = code;
       document.body.appendChild(tempInput);
       tempInput.select();
-      document.execCommand("copy");
+      let copied = false;
+      try { copied = document.execCommand("copy"); } catch (e) {}
       document.body.removeChild(tempInput);
-      showToast(`📋 已複製進度備份碼（${code}），請妥善保存！`);
+      if (copied) {
+        showToast(`📋 已複製進度備份碼（${code}），請妥善保存！`);
+      } else {
+        window.prompt("自動複製失敗，請長按下方文字手動複製：", code);
+      }
     }
 
     function openRestoreCodeModal() {
@@ -952,7 +1045,14 @@
       if (!raw) return;
 
       const cleanStr = raw.replace(/^BF:/i, "");
-      const deptIds = cleanStr.split(",").map(s => s.trim()).filter(Boolean);
+      const dotIdx = cleanStr.lastIndexOf(".");
+      const idPart = dotIdx >= 0 ? cleanStr.slice(0, dotIdx) : cleanStr;
+      const checkPart = dotIdx >= 0 ? cleanStr.slice(dotIdx + 1).trim() : "";
+      const deptIds = idPart.split(",").map(s => s.trim()).filter(Boolean);
+      if (!checkPart || checkPart.toLowerCase() !== makeBackupChecksum(deptIds)) {
+        showToast("⚠️ 備份碼無效，請貼上系統產生的完整備份碼");
+        return;
+      }
       let restoredCount = 0;
 
       deptIds.forEach(dId => {
@@ -1018,6 +1118,7 @@
         return;
       }
 
+      state.scanHandled = false;
       state.html5QrScanner = new Html5Qrcode("qr-reader");
       const config = {
         fps: 10,
@@ -1033,6 +1134,8 @@
         { facingMode: "environment" },
         config,
         (decodedText) => {
+          if (state.scanHandled) return;
+          state.scanHandled = true;
           handleDecodedQr(decodedText);
           stopCameraScanner();
         },
@@ -1048,6 +1151,8 @@
               backCam.id,
               config,
               (decodedText) => {
+                if (state.scanHandled) return;
+                state.scanHandled = true;
                 handleDecodedQr(decodedText);
                 stopCameraScanner();
               },
@@ -1110,10 +1215,12 @@
 
     function handleDecodedQr(decodedText) {
       let targetDeptId = null;
+      let scanToken = null;
       try {
         if (decodedText.includes("?")) {
           const urlObj = new URL(decodedText);
           targetDeptId = urlObj.searchParams.get("dept");
+          scanToken = urlObj.searchParams.get("k");
         } else {
           targetDeptId = decodedText.trim();
         }
@@ -1123,6 +1230,11 @@
 
       if (!targetDeptId) {
         showToast("❌ 無法識別此 QR Code，請確認是否為活動專屬條碼");
+        return;
+      }
+
+      if (!isValidDeptToken(targetDeptId, scanToken)) {
+        showToast("❌ 無效的 QR Code，請掃描現場攤位的活動專屬條碼");
         return;
       }
 
@@ -1164,7 +1276,11 @@
         const params = new URLSearchParams(window.location.search);
         const deptParam = params.get("dept");
         if (deptParam) {
-          collectDepartmentKeywords(deptParam);
+          if (isValidDeptToken(deptParam, params.get("k"))) {
+            collectDepartmentKeywords(deptParam);
+          } else {
+            showToast("❌ 無效的 QR Code，請掃描現場攤位的活動專屬條碼");
+          }
           const cleanUrl = window.location.origin + window.location.pathname + window.location.hash;
           window.history.replaceState({}, document.title, cleanUrl);
         }
@@ -1194,7 +1310,7 @@
       const zoneInfo = TENT_ZONES[dept.zone] || TENT_ZONES.A;
       deptLabel.innerText = `你獲得了【${dept.name}】（${zoneInfo.name}）的全部 3 個關鍵字！`;
       kwContainer.innerHTML = dept.keywords.map(kw =>
-        `<span class="px-3 py-1.5 bg-[#efe3cf] text-[#294970] font-black text-xs rounded-xl border border-[#294970]/25">${kw}</span>`
+        `<span class="px-3 py-1.5 bg-orange-100 text-orange-800 font-black text-xs rounded-xl border border-orange-200">${kw}</span>`
       ).join("");
 
       modal.classList.remove("hidden");
@@ -1291,7 +1407,7 @@
       closeStaffRedeemModal();
       renderRedeemUI();
       triggerConfetti();
-      showToast("🎉 核銷成功！此手機已鎖定為已兌換");
+      showToast("🎉 核銷成功！");
     }
 
     /* =====================================================================
@@ -1377,11 +1493,11 @@
         if (sec) sec.classList.toggle("hidden", name !== tabName);
         if (btn) {
           if (name === tabName) {
-            btn.classList.add("text-[#efe3cf]", "bg-[#294970]", "shadow-xs");
-            btn.classList.remove("text-[#294970]/75");
+            btn.classList.add("text-orange-600", "bg-orange-50");
+            btn.classList.remove("text-slate-500");
           } else {
-            btn.classList.remove("text-[#efe3cf]", "bg-[#294970]", "shadow-xs");
-            btn.classList.add("text-[#294970]/75");
+            btn.classList.remove("text-orange-600", "bg-orange-50");
+            btn.classList.add("text-slate-500");
           }
         }
       });
@@ -1415,7 +1531,7 @@
       const previewContainer = document.getElementById("collectPreviewContainer");
 
       if (deptKeys.length === 0) {
-        const emptyHtml = `<div class="text-center py-8 text-[#294970]/65 text-xs bg-[#fbf7f0] rounded-2xl border border-dashed border-[#294970]/25">背包還是空的喔！快點擊上方「開啟相機掃碼」收集吧 🚲</div>`;
+        const emptyHtml = `<div class="text-center py-8 text-slate-400 text-xs bg-white rounded-2xl border border-dashed border-slate-200">背包還是空的喔！快點擊上方「開啟相機掃碼」收集吧 🚲</div>`;
         if (listContainer) listContainer.innerHTML = emptyHtml;
         if (previewContainer) previewContainer.innerHTML = emptyHtml;
         return;
@@ -1425,16 +1541,16 @@
         const group = grouped[dId];
         const zInfo = TENT_ZONES[group.zone] || TENT_ZONES.A;
         return `
-          <div class="bg-[#fbf7f0] border border-[#294970]/20 rounded-2xl p-3.5 shadow-sm">
+          <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm">
             <div class="flex items-center justify-between mb-2">
               <div class="flex items-center gap-2">
-                <span class="font-black text-sm text-[#1d3554]">${group.deptName}</span>
+                <span class="font-black text-sm text-slate-800">${group.deptName}</span>
                 <span class="text-[10px] font-black px-2 py-0.5 rounded-md ${zInfo.badgeBg} ${zInfo.badgeText}">${zInfo.name}</span>
               </div>
-              <span class="text-[10px] font-bold text-[#294970]/65">已收齊 3 詞</span>
+              <span class="text-[10px] font-bold text-slate-400">已收齊 3 詞</span>
             </div>
             <div class="flex flex-wrap gap-1.5">
-              ${group.keywords.map(kw => `<span class="px-2.5 py-1 bg-[#efe3cf]/80 text-[#1d3554] text-xs font-bold rounded-lg border border-[#294970]/10">${kw}</span>`).join("")}
+              ${group.keywords.map(kw => `<span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">${kw}</span>`).join("")}
             </div>
           </div>
         `;
@@ -1467,10 +1583,10 @@
           const hasInBackpack = deptGroups.some(g => g.zone === zKey);
           const isSelectedInSlot = state.selectedSlots.some(s => s && s.zone === zKey);
 
-          let styleClass = "bg-white/60 text-[#294970]/50 border-[#294970]/15";
+          let styleClass = "bg-slate-100 text-slate-400 border-slate-200";
           let statusIcon = "未收集";
           if (isSelectedInSlot) {
-            styleClass = "bg-[#294970] text-[#efe3cf] border-[#1d3554] shadow-xs";
+            styleClass = "bg-emerald-500 text-white border-emerald-600 shadow-xs";
             statusIcon = "✓ 已選入";
           } else if (hasInBackpack) {
             styleClass = `${zInfo.badgeBg} ${zInfo.badgeText} border-current`;
@@ -1489,11 +1605,11 @@
           const slot = state.selectedSlots[i];
           const color = KEYWORD_COLORS[i];
           if (slot) {
-            html += `<button onclick="removeSlot(${i})" class="inline-flex items-center gap-1 mx-1 px-2.5 py-0.5 rounded-lg font-black shadow-sm text-sm border border-[#efe3cf]/40" style="background:${color.bg}; color:${color.text}">
+            html += `<button onclick="removeSlot(${i})" class="inline-flex items-center gap-1 mx-1 px-2.5 py-0.5 rounded-lg font-black text-white shadow-sm text-sm" style="background:${color.bg}">
               <span>${slot.keyword}</span><span class="text-[10px] opacity-80">✕</span>
             </button>`;
           } else {
-            html += `<span class="inline-block mx-1 px-3 py-0.5 rounded-lg border-2 border-dashed border-[#efe3cf]/60 bg-white/10 text-[#efe3cf] font-bold text-xs">空格 ${i + 1}</span>`;
+            html += `<span class="inline-block mx-1 px-3 py-0.5 rounded-lg border-2 border-dashed border-orange-300 bg-orange-50/60 text-orange-500 font-bold text-xs">空格 ${i + 1}</span>`;
           }
           html += tpl.parts[i + 1] || "";
         }
@@ -1509,10 +1625,10 @@
       if (missingZones.length > 0) {
         const missingLabels = missingZones.map(z => TENT_ZONES[z].name).join("、");
         poolContainer.innerHTML = `
-          <div class="bg-[#fbf7f0] border border-[#294970]/25 rounded-2xl p-4 text-center space-y-2">
-            <p class="text-xs font-black text-[#294970]">還差【${missingLabels}】的關鍵字喔！</p>
-            <p class="text-[11px] text-[#1d3554]/80">句子必須包含 A 區、B 區、C 區三個不同帳篷區域的科系，快去收集吧！</p>
-            <button onclick="switchTab('collect')" class="px-4 py-2 bg-[#294970] text-[#efe3cf] text-xs font-black rounded-xl shadow-sm">前往掃描收集</button>
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center space-y-2">
+            <p class="text-xs font-black text-amber-900">還差【${missingLabels}】的關鍵字喔！</p>
+            <p class="text-[11px] text-amber-700">句子必須包含 A 區、B 區、C 區三個不同帳篷區域的科系，快去收集吧！</p>
+            <button onclick="switchTab('collect')" class="px-4 py-2 bg-orange-500 text-white text-xs font-black rounded-xl shadow-sm">前往掃描收集</button>
           </div>
         `;
         return;
@@ -1524,28 +1640,28 @@
         const zoneOccupiedByOtherDept = state.selectedSlots.find(s => s && s.zone === group.zone && s.deptId !== group.deptId);
 
         return `
-          <div class="bg-[#fbf7f0] border ${selectedItem ? 'border-[#294970] ring-2 ring-[#294970]/15' : 'border-[#294970]/20'} rounded-2xl p-3 transition">
+          <div class="bg-white border ${selectedItem ? 'border-orange-400 ring-2 ring-orange-100' : 'border-slate-200'} rounded-2xl p-3 transition">
             <div class="flex items-center justify-between mb-2">
               <div class="flex items-center gap-1.5">
-                <span class="text-xs font-black text-[#1d3554]">${group.deptName}</span>
+                <span class="text-xs font-black text-slate-800">${group.deptName}</span>
                 <span class="text-[10px] font-black px-1.5 py-0.5 rounded ${zInfo.badgeBg} ${zInfo.badgeText}">${zInfo.name}</span>
               </div>
               ${selectedItem
-                ? `<span class="text-[10px] font-bold text-[#efe3cf] bg-[#294970] px-2 py-0.5 rounded-full">已選入「${selectedItem.keyword}」</span>`
+                ? `<span class="text-[10px] font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full">已選入「${selectedItem.keyword}」</span>`
                 : zoneOccupiedByOtherDept
-                  ? `<span class="text-[10px] text-[#294970]/60">${zInfo.name}已選【${zoneOccupiedByOtherDept.deptName}】</span>`
-                  : `<span class="text-[10px] text-[#294970]/60">可任選 1 詞</span>`
+                  ? `<span class="text-[10px] text-slate-400">${zInfo.name}已選【${zoneOccupiedByOtherDept.deptName}】</span>`
+                  : `<span class="text-[10px] text-slate-400">可任選 1 詞</span>`
               }
             </div>
             <div class="flex flex-wrap gap-1.5">
               ${group.keywords.map(kw => {
                 const isThisSelected = selectedItem && selectedItem.keyword === kw;
                 const isOtherInSameDeptSelected = selectedItem && selectedItem.keyword !== kw;
-                let btnClass = "bg-[#efe3cf]/75 hover:bg-[#efe3cf] text-[#1d3554] border-[#294970]/15";
+                let btnClass = "bg-slate-100 hover:bg-orange-100 text-slate-700 border-transparent";
                 if (isThisSelected) {
-                  btnClass = "bg-[#294970] text-[#efe3cf] border-[#1d3554] shadow-sm";
+                  btnClass = "bg-orange-500 text-white border-orange-600 shadow-sm";
                 } else if (isOtherInSameDeptSelected || zoneOccupiedByOtherDept) {
-                  btnClass = "bg-white/50 text-[#294970]/40 border-[#294970]/10 opacity-70";
+                  btnClass = "bg-slate-50 text-slate-400 border-slate-200 opacity-70";
                 }
                 return `<button onclick="toggleKeywordSelection('${group.deptId}', '${group.deptName}', '${group.zone}', '${kw}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition active:scale-95 ${btnClass}">${kw}</button>`;
               }).join("")}
@@ -1583,11 +1699,11 @@
       container.innerHTML = PRESET_CARD_THEMES.map(theme => {
         const isSelected = !state.cardBackgroundImage && state.selectedPresetThemeId === theme.id;
         return `
-          <button onclick="selectPresetCardTheme('${theme.id}')" class="flex flex-col items-center gap-1 p-1.5 rounded-xl border-2 transition ${isSelected ? 'border-[#294970] bg-[#efe3cf]/80 shadow-xs' : 'border-[#294970]/15 bg-white hover:border-[#294970]/35'}">
-            <div class="w-full h-9 rounded-lg bg-gradient-to-br ${theme.thumbBg} flex items-center justify-center ${theme.isLight ? 'text-[#294970]' : 'text-white'} text-base shadow-inner border border-black/5">
+          <button onclick="selectPresetCardTheme('${theme.id}')" class="flex flex-col items-center gap-1 p-1.5 rounded-xl border-2 transition ${isSelected ? 'border-orange-500 bg-orange-50/60 shadow-xs' : 'border-slate-100 hover:border-slate-200'}">
+            <div class="w-full h-9 rounded-lg bg-gradient-to-br ${theme.thumbBg} flex items-center justify-center text-white text-base shadow-inner">
               ${theme.icon}
             </div>
-            <span class="text-[10px] font-bold text-[#1d3554] leading-tight">${theme.name}</span>
+            <span class="text-[10px] font-bold text-slate-700 leading-tight">${theme.name}</span>
           </button>
         `;
       }).join("");
@@ -1611,7 +1727,7 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, width, height);
 
-      ctx.fillStyle = theme.isLight ? "rgba(41, 73, 112, 0.08)" : "rgba(255, 255, 255, 0.08)";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
       ctx.beginPath();
       ctx.arc(width * 0.85, height * 0.18, 260, 0, Math.PI * 2);
       ctx.fill();
@@ -1623,13 +1739,13 @@
       ctx.font = "140px sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillStyle = theme.isLight ? "rgba(41, 73, 112, 0.18)" : "rgba(255,255,255,0.22)";
+      ctx.fillStyle = "rgba(255,255,255,0.22)";
       ctx.fillText(theme.icon, width / 2, height * 0.45);
     }
 
     function createDefaultCardBackground() {
       state.cardBackgroundImage = null;
-      state.selectedPresetThemeId = "cream";
+      state.selectedPresetThemeId = "orange";
     }
 
     function handlePhotoUpload(event) {
@@ -1659,10 +1775,7 @@
       canvas.height = height;
 
       const darknessSlider = document.getElementById("bgDarknessSlider");
-      const darkness = darknessSlider ? parseFloat(darknessSlider.value) : 0.30;
-
-      const theme = PRESET_CARD_THEMES.find(t => t.id === state.selectedPresetThemeId) || PRESET_CARD_THEMES[0];
-      const isLightCreamCard = !state.cardBackgroundImage && theme.isLight;
+      const darkness = darknessSlider ? parseFloat(darknessSlider.value) : 0.35;
 
       if (state.cardBackgroundImage) {
         const img = state.cardBackgroundImage;
@@ -1676,25 +1789,20 @@
         drawDefaultThemeDirectly(ctx, width, height);
       }
 
-      // 暖沙米白主題使用極淡暖色遮罩保持通透感；深色底圖或自上傳照片使用深藍遮罩提升白字對比
-      if (isLightCreamCard) {
-        ctx.fillStyle = `rgba(239, 227, 207, ${Math.min(0.35, darkness * 0.5)})`;
-      } else {
-        ctx.fillStyle = `rgba(29, 53, 84, ${darkness})`;
-      }
+      ctx.fillStyle = `rgba(15, 23, 42, ${darkness})`;
       ctx.fillRect(0, 0, width, height);
 
-      ctx.strokeStyle = isLightCreamCard ? "rgba(41, 73, 112, 0.35)" : "rgba(239, 227, 207, 0.45)";
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
       ctx.lineWidth = 6;
       ctx.strokeRect(48, 48, width - 96, height - 96);
 
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillStyle = isLightCreamCard ? "#294970" : "#efe3cf";
+      ctx.fillStyle = "#e3d2b4";
       ctx.font = "900 34px 'Noto Sans TC', sans-serif";
       ctx.fillText("NCKU BIKE FESTIVAL • 關鍵字造句", width / 2, 130);
 
-      ctx.fillStyle = isLightCreamCard ? "#1d3554" : "#ffffff";
+      ctx.fillStyle = "#ffffff";
       ctx.font = "900 62px 'Noto Sans TC', sans-serif";
       ctx.fillText("我的單車節名場面", width / 2, 210);
 
@@ -1713,17 +1821,17 @@
         }
       }
 
-      drawWrappedSentence(ctx, segments, width / 2, 560, 860, 86, isLightCreamCard);
+      drawWrappedSentence(ctx, segments, width / 2, 560, 860, 86);
 
-      const deptNames = state.selectedSlots.map(s => s ? `${s.deptName}(${s.zone}區)` : "未選系").join(" × ");
+      const deptNames = state.selectedSlots.map(s => s ? `${s.deptName}` : "未選系").join(" × ");
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
-      ctx.fillStyle = isLightCreamCard ? "rgba(29, 53, 84, 0.9)" : "rgba(255, 255, 255, 0.92)";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
       ctx.font = "700 30px 'Noto Sans TC', sans-serif";
       ctx.fillText(`系所足跡：${deptNames}`, width / 2, height - 190);
 
-      ctx.fillStyle = isLightCreamCard ? "#294970" : "#efe3cf";
+      ctx.fillStyle = "#efe3cf";
       ctx.font = "900 34px 'Noto Sans TC', sans-serif";
       ctx.fillText("🚲 單車節限定・我的專屬紀念卡", width / 2, height - 125);
 
@@ -1738,7 +1846,7 @@
       }
     }
 
-    function drawWrappedSentence(ctx, segments, centerX, startY, maxWidth, lineHeight, isLightBg = false) {
+    function drawWrappedSentence(ctx, segments, centerX, startY, maxWidth, lineHeight) {
       const tokens = [];
       ctx.font = "900 46px 'Noto Sans TC', sans-serif";
 
@@ -1783,16 +1891,12 @@
             roundRect(ctx, x + 2, y - boxH / 2, tok.width - 4, boxH, 16);
             ctx.fill();
 
-            ctx.strokeStyle = isLightBg ? "rgba(255, 255, 255, 0.5)" : "rgba(239, 227, 207, 0.45)";
-            ctx.lineWidth = 2;
-            ctx.stroke();
-
-            ctx.fillStyle = "#efe3cf";
+            ctx.fillStyle = "#ffffff";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
             ctx.fillText(tok.text, x + tok.width / 2, y);
           } else {
-            ctx.fillStyle = isLightBg ? "#1d3554" : "#ffffff";
+            ctx.fillStyle = "#ffffff";
             ctx.textAlign = "left";
             ctx.textBaseline = "middle";
             ctx.fillText(tok.text, x, y);
@@ -1881,7 +1985,7 @@
         container.innerHTML = DEPARTMENT_DATA.map(dept => {
           const zInfo = TENT_ZONES[dept.zone] || TENT_ZONES.A;
           return `
-            <button onclick="collectDepartmentKeywords('${dept.id}')" class="px-2.5 py-2 bg-slate-100 hover:bg-[#294970]/15 text-slate-800 text-xs font-bold rounded-xl text-left transition flex items-center justify-between gap-1">
+            <button onclick="collectDepartmentKeywords('${dept.id}')" class="px-2.5 py-2 bg-slate-100 hover:bg-orange-100 text-slate-800 text-xs font-bold rounded-xl text-left transition flex items-center justify-between gap-1">
               <span class="truncate">${dept.name}</span>
               <span class="text-[9px] font-black px-1.5 py-0.5 rounded shrink-0 ${zInfo.badgeBg} ${zInfo.badgeText}">${zInfo.name}</span>
             </button>
@@ -1909,17 +2013,17 @@
       const qrPanel = document.getElementById("devQrGeneratorPanel");
 
       if (tab === "sim") {
-        simBtn.classList.add("bg-[#294970]", "text-[#efe3cf]", "shadow-sm");
-        simBtn.classList.remove("text-[#294970]");
-        qrBtn.classList.remove("bg-[#294970]", "text-[#efe3cf]", "shadow-sm");
-        qrBtn.classList.add("text-[#294970]");
+        simBtn.classList.add("bg-white", "text-slate-900", "shadow-sm");
+        simBtn.classList.remove("text-slate-500");
+        qrBtn.classList.remove("bg-white", "text-slate-900", "shadow-sm");
+        qrBtn.classList.add("text-slate-500");
         simContainer.classList.remove("hidden");
         qrPanel.classList.add("hidden");
       } else {
-        qrBtn.classList.add("bg-[#294970]", "text-[#efe3cf]", "shadow-sm");
-        qrBtn.classList.remove("text-[#294970]");
-        simBtn.classList.remove("bg-[#294970]", "text-[#efe3cf]", "shadow-sm");
-        simBtn.classList.add("text-[#294970]");
+        qrBtn.classList.add("bg-white", "text-slate-900", "shadow-sm");
+        qrBtn.classList.remove("text-slate-500");
+        simBtn.classList.remove("bg-white", "text-slate-900", "shadow-sm");
+        simBtn.classList.add("text-slate-500");
         simContainer.classList.add("hidden");
         qrPanel.classList.remove("hidden");
         updateSelectedDeptQrPreview();
@@ -1938,7 +2042,7 @@
       const deptId = qrSelect.value;
       const dept = DEPARTMENT_DATA.find(d => d.id === deptId) || DEPARTMENT_DATA[0];
       const baseUrl = (baseUrlInput ? baseUrlInput.value.trim() : "").replace(/\/$/, "");
-      const fullUrl = `${baseUrl}?dept=${dept.id}`;
+      const fullUrl = `${baseUrl}?dept=${dept.id}&k=${makeBackupChecksum(["#qr#" + dept.id])}`;
 
       if (titleEl) titleEl.innerText = `${dept.name}（${dept.zone} 區）`;
       if (urlTextEl) urlTextEl.innerText = fullUrl;
@@ -1949,7 +2053,7 @@
           text: fullUrl,
           width: 190,
           height: 190,
-          colorDark: "#294970",
+          colorDark: "#0f172a",
           colorLight: "#ffffff",
           correctLevel: QRCode.CorrectLevel.H
         });
@@ -2046,17 +2150,30 @@
 
     window.addEventListener("DOMContentLoaded", async () => {
       initDevModeControl();
-      await loadAllPersistentData();
+      showInAppBrowserWarning();
+      quickPreloadFromLocalStorage();
       populateTemplateDropdown();
       populateDevSimulator();
       createDefaultCardBackground();
       renderPresetThemeButtons();
+      renderAllTabs();
+      if (window.lucide) lucide.createIcons();
+
+      try {
+        await loadAllPersistentData();
+      } catch (e) {
+        console.error("載入進度失敗", e);
+      } finally {
+        persistenceReady = true;
+      }
+
       renderAllTabs();
       checkUrlParametersForAutoCollect();
       checkAndShowFirstTimeRules();
       if (window.lucide) {
         lucide.createIcons();
       }
+      requestPersistentStorage();
     });
   </script>
 </body>
