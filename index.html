@@ -1792,19 +1792,15 @@
       ctx.fillStyle = `rgba(15, 23, 42, ${darkness})`;
       ctx.fillRect(0, 0, width, height);
 
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
-      ctx.lineWidth = 6;
-      ctx.strokeRect(48, 48, width - 96, height - 96);
-
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = "#e3d2b4";
       ctx.font = "900 34px 'Noto Sans TC', sans-serif";
-      ctx.fillText("NCKU BIKE FESTIVAL • 關鍵字造句", width / 2, 130);
+      ctx.fillText("NCKU BIKE FESTIVAL • 關鍵字造句", width / 2, 300, 760);
 
       ctx.fillStyle = "#ffffff";
       ctx.font = "900 62px 'Noto Sans TC', sans-serif";
-      ctx.fillText("我的單車節名場面", width / 2, 210);
+      ctx.fillText("我的單車節名場面", width / 2, 380, 760);
 
       const tpl = SENTENCE_TEMPLATES[state.selectedTemplateIndex] || SENTENCE_TEMPLATES[0];
       const segments = [];
@@ -1821,7 +1817,7 @@
         }
       }
 
-      drawWrappedSentence(ctx, segments, width / 2, 560, 860, 86);
+      drawWrappedSentence(ctx, segments, width / 2, 690, 760, 86);
 
       const deptNames = state.selectedSlots.map(s => s ? `${s.deptName}` : "未選系").join(" × ");
       ctx.textAlign = "center";
@@ -1829,11 +1825,11 @@
 
       ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
       ctx.font = "700 30px 'Noto Sans TC', sans-serif";
-      ctx.fillText(`系所足跡：${deptNames}`, width / 2, height - 190);
+      ctx.fillText(`系所足跡：${deptNames}`, width / 2, 1000, 760);
 
       ctx.fillStyle = "#efe3cf";
       ctx.font = "900 34px 'Noto Sans TC', sans-serif";
-      ctx.fillText("🚲 單車節限定・我的專屬紀念卡", width / 2, height - 125);
+      ctx.fillText("🚲 單車節限定・我的專屬紀念卡", width / 2, 1060, 760);
 
       const imgEl = document.getElementById("cardPreviewImg");
       if (imgEl) {
